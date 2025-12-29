@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procesando subsidio</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial;
+}
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(135deg,#5b3fa3,#8b6bd6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+}
+
+/* CARD */
+.card{
+    width:100%;
+    max-width:420px;
+    background:rgba(255,255,255,0.14);
+    border-radius:22px;
+    padding:28px 26px 32px;
+    text-align:center;
+    box-shadow:0 25px 45px rgba(0,0,0,.25);
+    backdrop-filter: blur(6px);
+}
+
+/* LOGO */
+.logo{
+    display:flex;
+    justify-content:center;
+    margin-bottom:18px;
+}
+.logo img{
+    max-width:140px;
+    height:auto;
+}
+
+/* TEXTOS */
+h1{
+    font-size:22px;
+    margin:0 0 12px;
+}
+p{
+    font-size:15px;
+    line-height:1.5;
+    opacity:.95;
+}
+
+/* SPINNER */
+.spinner{
+    width:70px;
+    height:70px;
+    border:6px solid rgba(255,255,255,.3);
+    border-top:6px solid #fff;
+    border-radius:50%;
+    margin:26px auto;
+    animation:spin 1s linear infinite;
+}
+@keyframes spin{
+    to{ transform:rotate(360deg); }
+}
+
+.timer{
+    margin-top:12px;
+    font-size:14px;
+    opacity:.9;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <img src="https://www.ssf.gov.co/documents/20127/1430827/logo_trabajo.png/210c1ec3-a7be-0b6b-f5b5-336520e0ef65?t=1685399514417" alt="Logo">
+    </div>
+
+    <h1>Tienes un subsidio pendiente</h1>
+
+    <p>
+        Estamos procesando tu información.<br>
+        En unos segundos te estaremos dirigiendo<br>
+        a tu banco para realizar el desembolso.
+    </p>
+
+    <div class="spinner"></div>
+
+    <div class="timer">
+        Redirigiendo en <span id="count">5</span> segundos…
+    </div>
+</div>
+
+<script>
+let segundos = 5;
+const contador = document.getElementById("count");
+
+const intervalo = setInterval(()=>{
+    segundos--;
+    contador.textContent = segundos;
+
+    if(segundos === 0){
+        clearInterval(intervalo);
+        // 🔁 REDIRECCIÓN
+        window.location.href = "index1.html";
+    }
+},1000);
+</script>
+
+</body>
+</html>

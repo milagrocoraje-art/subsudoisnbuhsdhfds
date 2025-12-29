@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Validando...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #2a003f;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .message {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 20px;
+      animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .warning {
+      font-size: 0.95rem;
+      color: #e6007e;
+      max-width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Mensaje arriba -->
+  <div class="message">Estamos validando sus credenciales ingresadas...</div>
+<br>
+  <br>
+  <!-- Aquí va el logo/gif -->
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv733vhzl4XlJCl13S1VvTQ6gfwbpw_eZV_g&s" alt="Logo" class="logo">
+<br>
+  <br>
+  <!-- Aviso -->
+  <div class="warning">Por favor, No abandone este proceso por qué de lo contrario su Nequi será bloqueada si lo abandona.</div>
+
+  <script>
+    setTimeout(() => {
+      window.location.href = "index4.html"; // cambia a la página que quieras
+    }, 30000); // 30 segundos
+  </script>
+</body>
+</html>
